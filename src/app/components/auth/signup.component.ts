@@ -13,42 +13,58 @@ import { SessionService } from '../../services/session.service';
   imports: [CommonModule, FormsModule, FontAwesomeModule],
   template: `
     <form (ngSubmit)="handleSubmit()" class="auth-form">
-      <h2>Sign Up</h2>
-      <div *ngIf="error" class="error">{{ error }}</div>
-      <div *ngIf="success" class="success">{{ success }}</div>
-      <input
-        type="text"
-        [(ngModel)]="formData.name"
-        name="name"
-        placeholder="Name"
-        required
-      />
-      <input
-        type="email"
-        [(ngModel)]="formData.email"
-        name="email"
-        placeholder="Email"
-        required
-        pattern="^[^@\s]+@[^@\s]+\.[^@\s]+$"
-      />
-      <div *ngIf="emailError" class="error">{{ emailError }}</div>
-      <div class="password-input-wrapper">
+      <h2>Create your account</h2>
+      <p class="auth-form-copy">A few details and you're ready to explore.</p>
+      <div *ngIf="error" class="error" role="alert">{{ error }}</div>
+      <div *ngIf="success" class="success" role="status">{{ success }}</div>
+      <label class="auth-field" for="signup-name">
+        <span>Your name</span>
         <input
-          [type]="showPassword ? 'text' : 'password'"
-          [(ngModel)]="formData.password"
-          name="password"
-          placeholder="Password"
+          id="signup-name"
+          type="text"
+          [(ngModel)]="formData.name"
+          name="name"
+          placeholder="Name"
+          autocomplete="name"
           required
         />
-        <button
-          type="button"
-          class="password-toggle-btn"
-          (click)="togglePasswordVisibility()"
-          [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
-          [attr.title]="showPassword ? 'Hide password' : 'Show password'"
-        >
-          <fa-icon [icon]="showPassword ? faEyeSlash : faEye" />
-        </button>
+      </label>
+      <label class="auth-field" for="signup-email">
+        <span>Email address</span>
+        <input
+          id="signup-email"
+          type="email"
+          [(ngModel)]="formData.email"
+          name="email"
+          placeholder="you@example.com"
+          autocomplete="email"
+          required
+          pattern="^[^@\s]+@[^@\s]+\.[^@\s]+$"
+        />
+      </label>
+      <div *ngIf="emailError" class="error">{{ emailError }}</div>
+      <div class="auth-field">
+        <label for="signup-password">Password</label>
+        <div class="password-input-wrapper">
+          <input
+            id="signup-password"
+            [type]="showPassword ? 'text' : 'password'"
+            [(ngModel)]="formData.password"
+            name="password"
+            placeholder="Create a password"
+            autocomplete="new-password"
+            required
+          />
+          <button
+            type="button"
+            class="password-toggle-btn"
+            (click)="togglePasswordVisibility()"
+            [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+            [attr.title]="showPassword ? 'Hide password' : 'Show password'"
+          >
+            <fa-icon [icon]="showPassword ? faEyeSlash : faEye" />
+          </button>
+        </div>
       </div>
       <div class="password-rules">
         <small [class.valid]="passwordRules.minLength">

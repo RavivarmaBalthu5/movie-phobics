@@ -14,47 +14,58 @@ import { SessionService } from '../../services/session.service';
   imports: [CommonModule, FormsModule, FontAwesomeModule],
   template: `
     <form #form="ngForm" (ngSubmit)="handleSubmit(form)" class="auth-form">
-      <h2>Login</h2>
-      <div *ngIf="error" class="error">{{ error }}</div>
-      <div *ngIf="success" class="success">{{ success }}</div>
-      <div *ngIf="loading" class="login-loading-container">
+      <h2>Welcome back</h2>
+      <p class="auth-form-copy">Sign in to pick up where your next movie night begins.</p>
+      <div *ngIf="error" class="error" role="alert">{{ error }}</div>
+      <div *ngIf="success" class="success" role="status">{{ success }}</div>
+      <div *ngIf="loading" class="login-loading-container" role="status">
         <img src="assets/loading.svg" alt="Loading..." class="loading-img" />
       </div>
-      <input
-        type="email"
-        [(ngModel)]="formData.email"
-        #email="ngModel"
-        name="email"
-        placeholder="Email"
-        required
-        [pattern]="emailPattern"
-      />
-      <div *ngIf="email.invalid && email.touched" class="error">
-        <span *ngIf="email.errors?.['required']">Email is required.</span>
-        <span *ngIf="email.errors?.['pattern']">Please enter a valid email address (e.g., example@domain.com).</span>
-      </div>
-      <div class="password-input-wrapper">
+      <label class="auth-field" for="login-email">
+        <span>Email address</span>
         <input
-          [type]="showPassword ? 'text' : 'password'"
-          [(ngModel)]="formData.password"
-          #password="ngModel"
-          name="password"
-          placeholder="Password"
+          id="login-email"
+          type="email"
+          [(ngModel)]="formData.email"
+          #email="ngModel"
+          name="email"
+          placeholder="you@example.com"
+          autocomplete="email"
           required
+          [pattern]="emailPattern"
         />
-        <button
-          type="button"
-          class="password-toggle-btn"
-          (click)="togglePasswordVisibility()"
-          [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
-          [attr.title]="showPassword ? 'Hide password' : 'Show password'"
-        >
-          <fa-icon [icon]="showPassword ? faEyeSlash : faEye" />
-        </button>
+        <span *ngIf="email.invalid && email.touched" class="error">
+          <span *ngIf="email.errors?.['required']">Email is required.</span>
+          <span *ngIf="email.errors?.['pattern']">Enter a valid email address.</span>
+        </span>
+      </label>
+      <div class="auth-field">
+        <label for="login-password">Password</label>
+        <div class="password-input-wrapper">
+          <input
+            id="login-password"
+            [type]="showPassword ? 'text' : 'password'"
+            [(ngModel)]="formData.password"
+            #password="ngModel"
+            name="password"
+            placeholder="Your password"
+            autocomplete="current-password"
+            required
+          />
+          <button
+            type="button"
+            class="password-toggle-btn"
+            (click)="togglePasswordVisibility()"
+            [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+            [attr.title]="showPassword ? 'Hide password' : 'Show password'"
+          >
+            <fa-icon [icon]="showPassword ? faEyeSlash : faEye" />
+          </button>
+        </div>
       </div>
       <button type="submit" [disabled]="loading || form.invalid">
         <span *ngIf="loading">Loading...</span>
-        <span *ngIf="!loading">Login</span>
+        <span *ngIf="!loading">Sign in</span>
       </button>
     </form>
   `

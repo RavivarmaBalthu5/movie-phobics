@@ -1,6 +1,3 @@
-/* You can add global styles to this file, and also import other style files */
-
-/* Import all component styles */
 @import 'css/Auth.css';
 @import 'css/Common.css';
 @import 'css/Footer.css';
@@ -10,29 +7,44 @@
 @import 'css/MoviesSection.css';
 @import 'css/Rating.css';
 
-/* Global Styles */
+:root {
+  color-scheme: dark;
+  --color-bg: #07131d;
+  --color-surface: #0e202d;
+  --color-surface-raised: #142a38;
+  --color-text: #f3f7fa;
+  --color-muted: #9aabb7;
+  --color-accent: #50d7c2;
+  --color-accent-strong: #20bda7;
+  --color-border: rgba(195, 220, 232, 0.13);
+  --font-display: 'ABeeZee', Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--color-bg);
+}
+
 body {
   margin: 0;
-  font-family: "ABeeZee", Arial, sans-serif;
+  min-width: 320px;
+  color: var(--color-text);
+  background:
+    radial-gradient(ellipse at 50% -30%, rgba(32, 189, 167, 0.12), transparent 55%),
+    var(--color-bg);
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-code {
-  font-family: "ABeeZee", Arial, sans-serif;
-}
-
-.app {
-  text-align: center;
-  font-family: "ABeeZee", Arial, sans-serif;
-  display: flex;
-  flex-direction: column;
-  height: 100vh;
-  overflow: hidden;
-}
-
-.scrollable {
-  flex: 1;
-  overflow-y: auto;
-  overflow-x: hidden;
+button,
+input,
+select {
+  font: inherit;
 }
 
 button {
@@ -40,8 +52,60 @@ button {
 }
 
 button:disabled {
-  opacity: 0.6;
   cursor: not-allowed;
+  opacity: 0.58;
 }
 
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
 
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.scrollable {
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-color: #315160 transparent;
+  scrollbar-width: thin;
+}
+
+.scrollable::-webkit-scrollbar {
+  width: 8px;
+}
+
+.scrollable::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollable::-webkit-scrollbar-thumb {
+  background: #315160;
+  border: 2px solid var(--color-bg);
+  border-radius: 999px;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

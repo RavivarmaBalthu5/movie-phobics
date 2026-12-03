@@ -18,25 +18,29 @@ import { SearchService } from '../../services/search.service';
   imports: [CommonModule, FontAwesomeModule, RouterModule],
   template: `
     <header class="header">
-      <div class="header-content" (click)="onTitleClick()">
+      <button type="button" class="header-content" (click)="onTitleClick()">
         <img src="assets/moviephobics.png" alt="Movie Phobics" class="logo" />
-        <h2>MOVIE PHOBICS</h2>
-      </div>
+        <h2>MOVIE <span>PHOBICS</span></h2>
+      </button>
       <div *ngIf="showHeaderActions" class="header-right">
-        <fa-icon
-          [icon]="faSearch"
-          size="2x"
-          class="icon"
-          (click)="isHomePage ? toggleSearch() : null"
-          [style.cursor]="isHomePage ? 'pointer' : 'not-allowed'"
-          [style.opacity]="isHomePage ? 1 : 0.5"
-        />
-        <fa-icon
-          [icon]="faUserCircle"
-          size="2x"
-          class="icon"
+        <button
+          type="button"
+          class="header-icon-button"
+          aria-label="Search movies"
+          [disabled]="!isHomePage"
+          (click)="toggleSearch()"
+        >
+          <fa-icon [icon]="faSearch" />
+        </button>
+        <button
+          type="button"
+          class="header-icon-button"
+          aria-label="Account menu"
+          [attr.aria-expanded]="showProfileMenu"
           (click)="toggleProfileMenu()"
-        />
+        >
+          <fa-icon [icon]="faUserCircle" />
+        </button>
         <div *ngIf="showProfileMenu && user" class="profile-menu">
           <div class="profile-item">
             <fa-icon [icon]="faEnvelope" class="profile-icon" />
@@ -46,10 +50,10 @@ import { SearchService } from '../../services/search.service';
             <fa-icon [icon]="faUser" class="profile-icon" />
             <span>{{ user.name || 'User' }}</span>
           </div>
-          <div class="profile-item logout" (click)="logout()">
+          <button type="button" class="profile-item logout" (click)="logout()">
             <fa-icon [icon]="faSignOutAlt" class="profile-icon" />
             <span>Logout</span>
-          </div>
+          </button>
         </div>
       </div>
     </header>

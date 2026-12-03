@@ -19,27 +19,61 @@ import { MovieCardComponent } from './movie-card.component';
   standalone: true,
   imports: [CommonModule, MovieCardComponent],
   template: `
-    <div class="movies-section">
-      <div *ngIf="loading && movies.length === 0" class="loading-container">
-        <img src="assets/loading.svg" alt="loading" class="movie-loading" />
-      </div>
-      <div *ngIf="movies.length > 0" class="movie-results">
+    <main class="movies-section">
+      <section *ngIf="!searchQuery" class="movies-intro" aria-labelledby="movies-title">
+        <div class="intro-copy">
+          <p class="eyebrow">YOUR NEXT MOVIE NIGHT STARTS HERE</p>
+          <h1 id="movies-title">Find a film worth <span>staying in for.</span></h1>
+          <p class="intro-description">
+            Explore the stories everyone's talking about, then dive into the details.
+          </p>
+        </div>
+        <div class="intro-badge" aria-hidden="true">
+          <span class="intro-badge-icon">✦</span>
+          <span>Made for<br /><strong>movie people</strong></span>
+        </div>
+      </section>
+
+      <section class="movie-library" aria-label="Movie collection">
+        <div *ngIf="searchQuery || movies.length > 0" class="movies-heading">
+          <div>
+            <p class="eyebrow">{{ searchQuery ? 'YOUR SEARCH' : 'PICK YOUR NEXT WATCH' }}</p>
+            <h2>{{ searchQuery ? 'Search results' : 'Explore movies' }}</h2>
+          </div>
+          <span *ngIf="movies.length > 0" class="movie-count">
+            {{ movies.length }} {{ movies.length === 1 ? 'movie' : 'movies' }}
+          </span>
+        </div>
+
+        <div *ngIf="loading && movies.length === 0" class="loading-container" role="status">
+          <img src="assets/loading.svg" alt="" class="movie-loading" />
+          <span>Finding something good…</span>
+        </div>
+
+        <div *ngIf="movies.length > 0" class="movie-results">
         <app-movie-card
           *ngFor="let movie of movies"
           [movie]="movie"
           (onClick)="handleMovieClick($event)"
         />
-      </div>
-      <div
-        *ngIf="movies.length > 0 && !searchQuery && !reachedEnd"
-        class="load-more-trigger"
-        #loadMoreTrigger
-        aria-hidden="true"
-      ></div>
-      <div *ngIf="loadingMore" class="loading-more">
-        <img src="assets/loading.svg" alt="loading more movies" class="loading-more-img" />
-      </div>
-    </div>
+        </div>
+
+        <p *ngIf="!loading && searchQuery && movies.length === 0" class="empty-state" role="status">
+          No movies found for “{{ searchQuery }}”. Try another title.
+        </p>
+
+        <div
+          *ngIf="movies.length > 0 && !searchQuery && !reachedEnd"
+          class="load-more-trigger"
+          #loadMoreTrigger
+          aria-hidden="true"
+        ></div>
+        <div *ngIf="loadingMore" class="loading-more" role="status">
+          <img src="assets/loading.svg" alt="" class="loading-more-img" />
+          <span>Loading more movies…</span>
+        </div>
+      </section>
+    </main>
   `
 })
 export class MoviesSectionComponent implements OnInit, AfterViewInit, OnDestroy {

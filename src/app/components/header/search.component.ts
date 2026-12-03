@@ -12,17 +12,21 @@ import { faTimes } from '@fortawesome/free-solid-svg-icons';
     <div class="search-container">
       <input
         type="text"
-        placeholder="Search Movie..."
+        aria-label="Search movies by title"
+        placeholder="Search movies by title…"
         [value]="searchQuery"
         (input)="onSearchChange($event)"
         class="search-input"
       />
-      <fa-icon
-        [icon]="faTimes"
-        size="lg"
+      <button
+        *ngIf="searchQuery"
+        type="button"
+        aria-label="Clear search"
         (click)="handleClear()"
         class="clear-icon"
-      />
+      >
+        <fa-icon [icon]="faTimes" />
+      </button>
     </div>
   `
 })

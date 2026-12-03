@@ -1,56 +1,150 @@
-.search-form {
-  display: flex;
-  justify-content: center;
-  margin-top: 20px;
+.movies-section {
+  min-height: 100%;
+  padding: 0 0 44px;
 }
 
-.main-content {
-  padding: 20px;
+.movies-intro {
+  position: relative;
+  display: flex;
+  max-width: 1440px;
+  min-height: 255px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  margin: 0 auto;
+  padding: 44px clamp(20px, 5vw, 72px) 34px;
+}
+
+.intro-copy {
+  max-width: 720px;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--color-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.intro-copy h1 {
+  max-width: 700px;
+  margin: 0;
+  color: var(--color-text);
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+}
+
+.intro-copy h1 span {
+  color: var(--color-accent);
+}
+
+.intro-description {
+  max-width: 520px;
+  margin: 18px 0 0;
+  color: var(--color-muted);
+  font-size: clamp(0.94rem, 1.4vw, 1.08rem);
+  line-height: 1.7;
+}
+
+.intro-badge {
+  display: flex;
+  min-width: 185px;
+  min-height: 84px;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(20, 42, 56, 0.95), rgba(11, 31, 41, 0.72));
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.intro-badge strong {
+  color: var(--color-text);
+  font-size: 0.9rem;
+}
+
+.intro-badge-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 13px;
+  background: rgba(80, 215, 194, 0.13);
+  color: var(--color-accent);
+  font-size: 1.25rem;
+}
+
+.movie-library {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.movies-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 10px clamp(20px, 5vw, 72px) 0;
+}
+
+.movies-heading .eyebrow {
+  margin-bottom: 7px;
+  font-size: 0.65rem;
+}
+
+.movies-heading h2 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+  letter-spacing: -0.035em;
+}
+
+.movie-count {
+  flex: 0 0 auto;
+  padding: 7px 11px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  color: var(--color-muted);
+  font-size: 0.78rem;
 }
 
 .movie-results {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(clamp(170px, 10vw, 210px), 1fr));
-  gap: 20px;
-  max-width: 1780px;
-  margin: 0 auto;
-  padding: 20px 28px;
-}
-
-.movies-grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 20px;
-  padding: 20px;
-}
-
-.movies-section {
-  flex: 1;
-  overflow-y: auto;
-}
-
-@media (max-width: 900px) {
-  .movie-results {
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 16px;
-    padding: 16px;
-  }
-}
-
-.movie-loading {
-  width: 100px;
-  height: 100px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 158px), 1fr));
+  gap: clamp(12px, 1.4vw, 20px);
+  padding: 22px clamp(20px, 5vw, 72px) 18px;
 }
 
 .loading-container {
   display: flex;
+  min-height: 300px;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  height: 100vh;
+  gap: 12px;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.movie-loading {
+  width: 68px;
+  height: 68px;
+}
+
+.empty-state {
+  margin: 28px clamp(20px, 5vw, 72px);
+  padding: 28px;
+  border: 1px dashed var(--color-border);
+  border-radius: 16px;
+  color: var(--color-muted);
+  line-height: 1.6;
+  text-align: center;
 }
 
 .load-more-trigger {
@@ -59,12 +153,47 @@
 
 .loading-more {
   display: flex;
+  align-items: center;
   justify-content: center;
-  padding: 16px 0 28px;
+  gap: 10px;
+  padding: 12px 0 32px;
+  color: var(--color-muted);
+  font-size: 0.85rem;
 }
 
 .loading-more-img {
-  width: 42px;
-  height: 42px;
+  width: 28px;
+  height: 28px;
 }
 
+@media (min-width: 1200px) {
+  .movie-results {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .movies-intro {
+    min-height: auto;
+    padding-top: 40px;
+    padding-bottom: 26px;
+  }
+
+  .intro-badge {
+    display: none;
+  }
+
+  .movie-results {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 136px), 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .movies-intro {
+    padding-top: 32px;
+  }
+
+  .movie-results {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

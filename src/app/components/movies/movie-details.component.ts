@@ -81,12 +81,29 @@ import * as _ from 'lodash';
         <div class="video-list">
           <div *ngFor="let video of filteredVideos" class="video-item">
             <iframe
+              *ngIf="isVideoLoaded(video.key); else videoPreview"
               [src]="getYoutubeEmbedUrl(video.key)"
-              frameborder="0"
+              loading="lazy"
               allow="autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowfullscreen
-              [title]="video.name">
+              [title]="video.name || 'Movie clip'">
             </iframe>
+            <ng-template #videoPreview>
+              <button
+                type="button"
+                class="video-preview"
+                (click)="playVideo(video.key)"
+                [attr.aria-label]="'Play video: ' + (video.name || 'movie clip')"
+              >
+                <img
+                  [src]="getYoutubeThumbnailUrl(video.key)"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="video-preview-play" aria-hidden="true"></span>
+              </button>
+            </ng-template>
           </div>
         </div>
       </div>
@@ -100,6 +117,7 @@ export class MovieDetailsComponent implements OnInit {
   filter = '';
   filters: string[] = [];
   filteredVideos: any[] = [];
+  loadedVideoKeys = new Set<string>();
 
   getImageUrl = getImageUrl;
   getYearFromDate = getYearFromDate;
@@ -126,6 +144,7 @@ export class MovieDetailsComponent implements OnInit {
     this.filter = '';
     this.filters = [];
     this.filteredVideos = [];
+    this.loadedVideoKeys.clear();
     this.movieService.fetchMovieDetail(movieId).subscribe({
       next: (data) => {
         if (Array.isArray(data) && data.length > 0) {
@@ -185,8 +204,20 @@ export class MovieDetailsComponent implements OnInit {
     this.filteredVideos = this.videos.filter((v) => v.type === f);
   }
 
+  isVideoLoaded(videoKey: string): boolean {
+    return this.loadedVideoKeys.has(videoKey);
+  }
+
+  playVideo(videoKey: string): void {
+    this.loadedVideoKeys.add(videoKey);
+  }
+
+  getYoutubeThumbnailUrl(videoKey: string): string {
+    return `https://i.ytimg.com/vi/${encodeURIComponent(videoKey)}/mqdefault.jpg`;
+  }
+
   getYoutubeEmbedUrl(videoKey: string): SafeResourceUrl {
-    const url = `${environment.youtubeBaseUrl}/embed/${videoKey}`;
+    const url = `${environment.youtubeBaseUrl}/embed/${encodeURIComponent(videoKey)}?autoplay=1`;
     return this.sanitizer.bypassSecurityTrustResourceUrl(url);
   }
 }

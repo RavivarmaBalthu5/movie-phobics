@@ -11,20 +11,21 @@ import { CommonModule } from '@angular/common';
         class="circular-rating"
         width="120"
         height="120"
-        viewBox="0 0 120 120"
+        viewBox="0 0 60 60"
+        aria-hidden="true"
       >
         <circle
           class="circle-background"
-          cx="60"
-          cy="60"
-          r="10"
-          stroke-width="35"
+          cx="30"
+          cy="30"
+          r="27"
+          stroke-width="1"
           fill="#012031"
         />
         <circle
           class="circle-progress"
-          cx="60"
-          cy="60"
+          cx="30"
+          cy="30"
           r="20"
           stroke-width="4"
           fill="none"

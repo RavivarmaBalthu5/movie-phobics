@@ -49,7 +49,11 @@ Make sure you have [Node.js](https://nodejs.org/) and [npm](https://www.npmjs.co
    npm start
    ```
 
-   This will start the server at http://localhost:3000.
+   This starts the server at http://localhost:4200. Local `/api` requests are proxied to the
+   development API, so the browser uses the same origin and avoids cross-origin requests.
+
+   Production builds replace the development environment with `environment.prod.ts` and use the
+   production API endpoints.
 
 ## Contributing
 

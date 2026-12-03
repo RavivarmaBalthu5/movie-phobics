@@ -179,6 +179,61 @@
   border: 0;
 }
 
+.video-preview {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  place-items: center;
+  overflow: hidden;
+  border: 0;
+  background: #000;
+}
+
+.video-preview img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 200ms ease;
+}
+
+.video-preview::after {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.18);
+  content: '';
+}
+
+.video-preview:hover img {
+  transform: scale(1.04);
+}
+
+.video-preview-play {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 58px;
+  height: 40px;
+  place-items: center;
+  border-radius: 12px;
+  background: #ff0033;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.38);
+}
+
+.video-preview-play::before {
+  width: 0;
+  height: 0;
+  margin-left: 4px;
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+  border-left: 13px solid #fff;
+  content: '';
+}
+
 .movie-details-container .movie-loading {
   display: block;
   width: 68px;

@@ -18,8 +18,13 @@ import { SearchService } from '../../services/search.service';
   imports: [CommonModule, FontAwesomeModule, RouterModule],
   template: `
     <header class="header">
-      <button type="button" class="header-content" (click)="onTitleClick()">
-        <img src="assets/moviephobics.png" alt="Movie Phobics" class="logo" />
+      <button
+        type="button"
+        class="header-content"
+        aria-label="Movie Phobics home"
+        (click)="onTitleClick()"
+      >
+        <img src="assets/movie-phobics-mark.svg" alt="" class="logo" aria-hidden="true" />
         <h2>MOVIE <span>PHOBICS</span></h2>
       </button>
       <div *ngIf="showHeaderActions" class="header-right">
